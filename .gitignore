@@ -1,0 +1,39 @@
+# Ambiente Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credenciais e configuracoes privadas
+.env
+.env.*
+.secrets/
+*credentials*
+*credenciais*
+*.key
+*.pem
+*.p12
+
+# Bancos de dados
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.csv
+
+# Backups e arquivos temporarios
+*.bak*
+*.backup*
+backup*/
+*.log
+*.lock
+*.zip
+*.tar.gz
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

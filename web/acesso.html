@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Acesso | Garimpo Certo</title>
+
+<style>
+:root {
+    --verde: #063b2d;
+    --verde-claro: #087844;
+    --lima: #b8df59;
+    --laranja: #f04a16;
+    --fundo: #f7f8f4;
+    --texto: #082f24;
+    --suave: #718078;
+    --borda: #e1e9e1;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font: 15px Inter, system-ui, sans-serif;
+}
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--borda);
+}
+
+.topo {
+    max-width: 1240px;
+    margin: auto;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    width: 190px;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--verde-claro);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+main {
+    max-width: 1160px;
+    margin: 48px auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 24px;
+}
+
+.apresentacao {
+    background: var(--verde);
+    color: white;
+    border-radius: 24px;
+    padding: clamp(28px, 5vw, 52px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.etiqueta {
+    color: var(--lima);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.apresentacao h1 {
+    font-size: clamp(36px, 4vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin: 24px 0;
+}
+
+.destaque { color: var(--lima); }
+
+.descricao {
+    color: #d3e4db;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.experimental {
+    background: var(--lima);
+    color: var(--verde);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 24px 0;
+}
+
+.experimental strong {
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+.experimental p {
+    margin: 8px 0 0;
+}
+
+.beneficios {
+    padding: 0;
+    list-style: none;
+    line-height: 2.4;
+}
+
+.beneficios li::before {
+    content: "✓";
+    color: var(--lima);
+    margin-right: 12px;
+}
+
+.cartao {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 24px;
+    padding: clamp(24px, 4vw, 44px);
+    box-shadow: 0 12px 40px #082f2408;
+}
+
+.abas {
+    display: flex;
+    border-bottom: 1px solid var(--borda);
+    margin-bottom: 30px;
+}
+
+.abas button {
+    flex: 1;
+    background: transparent;
+    color: var(--suave);
+    border: 0;
+    border-radius: 0;
+    border-bottom: 3px solid transparent;
+}
+
+.abas button.ativa {
+    color: var(--verde);
+    border-bottom-color: var(--verde-claro);
+}
+
+h2 {
+    font-size: 28px;
+    letter-spacing: -1px;
+    margin: 0 0 8px;
+}
+
+.subtitulo {
+    color: var(--suave);
+    margin: 0 0 26px;
+    line-height: 1.6;
+}
+
+label {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    background: #fcfdfb;
+    border: 1px solid #d7e1d8;
+    border-radius: 10px;
+    padding: 14px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--texto);
+}
+
+input:focus {
+    outline: 2px solid var(--lima);
+    border-color: var(--verde-claro);
+}
+
+button {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border: 0;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.primario {
+    background: var(--verde);
+    color: white;
+    width: 100%;
+}
+
+.primario:hover {
+    background: var(--verde-claro);
+}
+
+.secundario {
+    background: transparent;
+    color: var(--verde-claro);
+    width: 100%;
+    font-size: 13px;
+}
+
+.senha {
+    position: relative;
+}
+
+.senha input {
+    padding-right: 76px;
+}
+
+.senha button {
+    position: absolute;
+    right: 5px;
+    top: 3px;
+    background: transparent;
+    color: var(--suave);
+    font-size: 12px;
+    padding: 12px;
+}
+
+.rodape-form {
+    text-align: center;
+    border-top: 1px solid var(--borda);
+    margin-top: 24px;
+    padding-top: 20px;
+    color: var(--suave);
+    font-size: 13px;
+}
+
+[role="status"] {
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 20px;
+}
+
+footer {
+    text-align: center;
+    color: var(--suave);
+    font-size: 12px;
+    padding: 12px 24px 28px;
+}
+
+@media(max-width: 800px) {
+    main {
+        grid-template-columns: 1fr;
+        margin: 24px auto;
+        padding: 0 16px;
+    }
+
+    .apresentacao {
+        padding: 28px;
+    }
+
+    .beneficios {
+        display: none;
+    }
+
+    .topo {
+        padding: 14px 16px;
+    }
+
+    .logo {
+        width: 145px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="topo">
+        <a href="/">
+            <img class="logo" src="/garimpo-logo.jpg"
+                 alt="Garimpo Certo">
+        </a>
+        <a href="/">← Voltar ao início</a>
+    </div>
+</header>
+
+<main>
+
+    <section class="apresentacao">
+
+        <span class="etiqueta">
+            INTELIGÊNCIA PARA AFILIADOS
+        </span>
+
+        <h1>
+            Escolha melhor.<br>
+            <span class="destaque">Divulgue certo.</span>
+        </h1>
+
+        <p class="descricao">
+            Transforme dados em oportunidades e tome
+            decisões mais estratégicas para suas divulgações.
+        </p>
+
+        <div class="experimental">
+            <strong>12 horas grátis</strong>
+            <p>Conheça a plataforma sem cartão de crédito.</p>
+        </div>
+
+        <ul class="beneficios">
+            <li>Encontre oportunidades de divulgação</li>
+            <li>Compare produtos semelhantes</li>
+            <li>Acompanhe preços e comissões</li>
+            <li>Organize suas publicações</li>
+        </ul>
+
+    </section>
+
+    <section class="cartao">
+
+        <nav class="abas" id="abas">
+            <button type="button" id="aba-entrar" class="ativa">
+                Entrar
+            </button>
+            <button type="button" id="aba-cadastrar">
+                Criar conta
+            </button>
+        </nav>
+
+        <form id="acesso">
+
+            <h2 id="titulo">Bem-vindo de volta!</h2>
+
+            <p class="subtitulo" id="subtitulo">
+                Acesse sua conta para continuar.
+            </p>
+
+            <label id="campo-email">
+                CPF ou e-mail
+                <input name="email" type="text"
+                       autocomplete="username"
+                       placeholder="Informe seu CPF ou e-mail"
+                       maxlength="254" required>
+            </label>
+
+            <label>
+                Senha
+                <span class="senha">
+                    <input name="senha" type="password"
+                           maxlength="128"
+                           autocomplete="current-password"
+                           placeholder="Sua senha" required>
+                    <button type="button" data-senha>
+                        Mostrar
+                    </button>
+                </span>
+            </label>
+
+            <button class="primario" id="botao-entrar" type="submit">
+                Entrar na plataforma
+            </button>
+
+            <p id="status" role="status"></p>
+
+            <button type="button" class="secundario" id="abrir-reenvio">
+                Reenviar confirmação de e-mail
+            </button>
+
+            <div class="rodape-form" id="rodape-login">
+                Ainda não tem conta?
+                <button type="button" class="secundario" id="abrir-cadastro">
+                    Experimente gratuitamente
+                </button>
+            </div>
+
+        </form>
+
+        <form id="cadastro" hidden>
+
+            <h2>Comece seu garimpo</h2>
+
+            <p class="subtitulo">
+                Crie sua conta para experimentar a plataforma.
+            </p>
+
+            <label>
+                Nome completo
+                <input name="nome" autocomplete="name"
+                       maxlength="120" required>
+            </label>
+
+            <label>
+                CPF
+                <input name="cpf" inputmode="numeric"
+                       placeholder="XXX.XXX.XXX-XX"
+                       maxlength="14" required>
+            </label>
+
+            <label>
+                E-mail
+                <input name="email" type="email"
+                       autocomplete="email"
+                       maxlength="254" required>
+            </label>
+
+            <label>
+                Senha
+                <span class="senha">
+                    <input name="senha" type="password"
+                           autocomplete="new-password"
+                           minlength="8" maxlength="128" required>
+                    <button type="button" data-senha>Mostrar</button>
+                </span>
+            </label>
+
+            <label>
+                Confirme sua senha
+                <span class="senha">
+                    <input name="confirmar_senha" type="password"
+                           autocomplete="new-password"
+                           minlength="8" maxlength="128" required>
+                    <button type="button" data-senha>Mostrar</button>
+                </span>
+            </label>
+
+            <button type="submit" class="primario">
+                Criar minha conta
+            </button>
+
+            <p id="status-cadastro" role="status"></p>
+
+        </form>
+
+        <form id="reenvio" hidden>
+
+            <h2>Confirme seu e-mail</h2>
+
+            <p class="subtitulo">
+                Solicite um novo link de confirmação.
+            </p>
+
+            <label>
+                E-mail cadastrado
+                <input name="email" type="email"
+                       maxlength="254" required>
+            </label>
+
+            <label>
+                Senha
+                <input name="senha" type="password"
+                       maxlength="128" required>
+            </label>
+
+            <button type="submit" class="primario">
+                Reenviar confirmação
+            </button>
+
+            <p id="status-reenvio" role="status"></p>
+
+            <button type="button" class="secundario" id="voltar-login">
+                Voltar para o login
+            </button>
+
+        </form>
+
+        <section id="confirmacao" hidden>
+
+            <h2>Ative seu acesso</h2>
+
+            <p class="subtitulo">
+                Confirme seu e-mail para iniciar suas 12 horas gratuitas.
+            </p>
+
+            <button type="button" class="primario" id="confirmar-email">
+                Confirmar meu e-mail
+            </button>
+
+            <p id="status-confirmacao" role="status"></p>
+
+            <a href="/entrar">Voltar para o login</a>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer>
+    Garimpo Certo © 2026 · Inteligência para afiliados
+</footer>
+
+<script src="/acesso.js" defer></script>
+
+</body>
+</html>

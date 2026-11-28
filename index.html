@@ -1,0 +1,1941 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garimpo Certo</title>
+<link rel="icon" href="/garimpo-certo.svg" type="image/svg+xml">
+<style>
+:root{--verde:#174c31;--borda:#dce2db;--fundo:#faf8f5}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:#202520;font:16px system-ui,sans-serif}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:24px;padding:17px 4%;border-bottom:1px solid var(--borda)}
+strong.marca{display:inline-flex;align-items:center;gap:8px;font-size:22px;color:var(--verde)}.marca img{width:32px;height:32px}nav{display:flex;gap:8px;flex-wrap:wrap}
+button,input,select{font:inherit;border:1px solid var(--borda);border-radius:8px;padding:10px 13px;background:white;color:inherit}
+button{cursor:pointer}button[aria-pressed=true],.acao{color:white;background:var(--verde)}
+main{max-width:1280px;margin:auto;padding:28px 4%}h1{font-size:clamp(28px,4vw,39px);margin:0 0 20px}h2{margin-top:0}
+.grade{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2.5fr);gap:16px}
+.painel{background:white;border:1px solid var(--borda);border-radius:12px;padding:20px}
+.lista button{width:100%;text-align:left;margin-bottom:8px}.preco{font-weight:750;color:var(--verde)}
+#ultimo{font-size:36px;margin:5px 0}.muted{color:#535e55}a{color:#165437;font-weight:600}
+svg{width:100%;height:auto}form{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}input[type=search]{flex:1;min-width:210px}
+.rolagem{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:12px;border-bottom:1px solid var(--borda)}td:last-child{min-width:230px}td button{margin-left:6px}
+.sel{background:#eef5ed}.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.filtros label{display:grid;gap:3px;font-size:14px}.filtros input{width:115px}
+@media(max-width:650px){.grade{grid-template-columns:1fr}header{gap:12px}.painel{padding:14px}}
+.miniatura{width:56px;height:56px;border-radius:8px;object-fit:cover;background:#eef5ed;flex:none}.produto{display:flex;align-items:center;gap:10px}.semelhante{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}.foto-detalhe{width:110px;height:110px;margin-bottom:10px}
+.motor-subtitulo{margin:28px 0 12px} #publicados .painel + .painel{margin-top:16px} td small{display:block;margin-top:4px} td form{margin:0} td input[type=number]{width:94px}
+
+[hidden]{display:none!important}
+#configuracoes .painel + .painel{margin-top:16px}
+#configuracoes form label{display:grid;gap:4px}
+#admin-link{width:100%}
+#administracao .painel{margin-top:16px}
+#administracao form label,#perfil form label,#acompanhamento form label{display:grid;gap:4px}
+#acompanhamento details{margin-top:12px}
+td button.publicar-video{margin-left:0}
+@media(max-width:700px){
+ header{gap:8px;padding:12px}header nav{order:2;flex-basis:100%;flex-wrap:nowrap;overflow:auto;padding-bottom:4px}
+ header nav button{flex:none;white-space:nowrap}
+ .grade{grid-template-columns:minmax(0,1fr)}
+ .painel{min-width:0}
+ .filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filtros input,.filtros select{width:100%}
+ .filtros input[type=checkbox]{width:auto;min-height:0;justify-self:start}
+ main{padding:16px 12px}button,input,select{min-height:44px;max-width:100%}
+ form label,form input[type=search]{min-width:0;max-width:100%}
+ form label input,form label select{max-width:100%}
+ dialog{max-width:calc(100% - 24px)}
+ .rolagem{overflow:visible}
+ .rolagem table,.rolagem tbody{display:block}
+ .rolagem thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .rolagem tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+   margin-bottom:12px;padding:12px;border:1px solid var(--borda);border-radius:10px}
+ .rolagem td{display:block;border:0;padding:0;min-width:0;overflow-wrap:anywhere}
+ .rolagem td:first-child,.rolagem td:last-child{grid-column:1/-1;min-width:0}
+ .rolagem td[data-label]:not(:first-child):not(:last-child)::before{
+   content:attr(data-label);display:block;font-size:13px;color:#535e55}
+ .rolagem td:last-child button{margin:4px 6px 0 0}
+ #configuracoes form label{width:100%}
+}
+/* Identidade visual do Garimpo Certo */
+:root {
+  --ink: #082f24;
+  --deep: #063b2d;
+  --verde: #087844;
+  --lime: #b8df59;
+  --orange: #f04a16;
+  --fundo: #f7f8f4;
+  --borda: #e1e9e1;
+}
+body{color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+header{background:var(--deep);color:#fff;gap:12px 18px}
+header .marca{color:white;white-space:nowrap;letter-spacing:-.04em}
+header .marca img{display:block;width:clamp(145px,19vw,216px);height:auto;border-radius:8px}
+header nav button,#sair-acesso{background:#114b3a;color:white;border-color:#457164}
+header nav button[aria-pressed=true]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+header select{color:var(--ink)}
+header label,#perfil-acesso{font-size:.875rem}
+#perfil-acesso{margin-left:auto}
+main>section>h1{background:var(--deep);color:white;border-radius:16px;padding:clamp(18px,4vw,40px);letter-spacing:-.05em;line-height:1.1;box-shadow:inset 4px 0 var(--lime)}
+h2{font-size:clamp(19px,2vw,25px);letter-spacing:-.035em}
+.painel{border-radius:16px;box-shadow:0 10px 28px rgba(6,59,45,.05)}
+button{font-weight:650}
+button:not(:disabled):hover{border-color:var(--verde)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #709e28;outline-offset:2px}
+.acao,#admin-coleta button,#admin-convite button[type=submit],#admin-adicionar button{background:var(--verde);color:white;border-color:var(--verde)}
+.rolagem th{background:#edf4ea;color:var(--deep);font-size:.875rem}
+td:first-child a{color:var(--deep);text-underline-offset:3px}
+.filtros{background:white;padding:14px;border:1px solid var(--borda);border-radius:14px;align-items:start}
+.filtros label{min-width:0}
+.filtros input[name=comissao]{width:100%}
+#ajuda-comissao{font-size:.75rem;color:#496055}
+.painel-hero,.config-hero{background:#07392d;color:#fff;border-radius:16px;padding:clamp(24px,6vw,80px);margin-bottom:24px}
+.config-eyebrow{display:block;color:var(--lime);font-size:.75rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.painel-hero h1,.config-hero h1{font-size:clamp(2.4rem,6vw,4.75rem);letter-spacing:-.06em;line-height:1.05;margin:0}
+.painel-hero p,.config-hero p{color:#d5e8df;max-width:45ch;margin-bottom:0}
+.config-layout{display:grid;grid-template-columns:minmax(0, 2fr) minmax(0, 1fr);gap:24px;align-items:start}
+.config-tip{background:var(--lime);color:var(--deep);border-radius:16px;padding:clamp(20px,4vw,40px)}
+.config-tip a{color:inherit;font-weight:700}
+#configuracoes .painel{padding:clamp(16px,3vw,30px)}
+@media(max-width:800px){.config-layout{grid-template-columns:minmax(0,1fr);gap:16px}}
+#configuracoes .painel h2{color:var(--deep)}
+#configuracoes form{align-items:end}
+@media(max-width:700px){
+  #perfil-acesso{margin-left:0;overflow-wrap:anywhere}
+  header nav{margin-top:2px}
+  main>section>h1{margin-bottom:14px}
+  #buscar input[type=search]{flex-basis:100%}
+  #buscar button{flex:1 1 125px}
+  .rolagem tr{border-color:#dce8dc;padding:14px;row-gap:12px;background:#fff}
+  .rolagem td:first-child{font-size:1rem;font-weight:650}
+  .rolagem td:last-child:not(:first-child){border-top:1px solid var(--borda);padding-top:8px}
+  #configuracoes form button{white-space:normal}
+}
+
+/* Identidade visual Garimpo Certo */
+
+.garimpo-busca-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+    gap: 28px;
+    align-items: start;
+    margin: 24px 0;
+}
+
+.garimpo-busca-card {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e7ece7;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+.garimpo-eyebrow {
+    display: block;
+    color: #087844;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    margin-bottom: 12px;
+}
+
+.garimpo-busca-card h2 {
+    color: #082f24;
+    font-size: 28px;
+    letter-spacing: -.04em;
+    margin: 10px 0 24px;
+}
+
+.garimpo-tip {
+    background: #b8df59;
+    color: #082f24;
+    border-radius: 16px;
+    padding: 30px;
+    min-height: 300px;
+}
+
+.garimpo-tip-icon {
+    display: block;
+    color: #f04a16;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.garimpo-tip h3 {
+    font-size: 27px;
+    line-height: 1.15;
+    letter-spacing: -.05em;
+    margin: 17px 0;
+}
+
+.garimpo-tip p {
+    color: #36523d;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.garimpo-tip small {
+    display: block;
+    border-top: 1px solid #87b342;
+    padding-top: 18px;
+    margin-top: 24px;
+    font-weight: 700;
+}
+
+@media (max-width: 850px) {
+    .garimpo-busca-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .garimpo-busca-card,
+    .garimpo-tip {
+        padding: 22px;
+    }
+}
+
+
+/* Organizacao dos filtros de busca */
+
+.garimpo-busca-card #buscar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.garimpo-busca-card #buscar input {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+}
+
+.garimpo-busca-card .filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 20px;
+    background: #f7f8f4;
+}
+
+.garimpo-busca-card .filtros label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.garimpo-busca-card .filtros input:not([type="checkbox"]),
+.garimpo-busca-card .filtros select {
+    width: 100%;
+    min-width: 0;
+}
+
+.garimpo-busca-card .filtros label:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+@media (max-width: 520px) {
+    .garimpo-busca-card #buscar,
+    .garimpo-busca-card .filtros {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Refinamento da navegacao */
+
+header {
+    padding: 12px 4%;
+    gap: 12px;
+}
+
+header .marca img {
+    width: 165px;
+}
+
+header nav {
+    gap: 6px;
+}
+
+header nav button {
+    font-size: 13px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border-color: transparent;
+}
+
+.painel-hero, .config-hero {
+    padding: 28px 32px;
+    margin-bottom: 20px;
+}
+
+.painel-hero h1, .config-hero h1 {
+    font-size: clamp(28px, 3vw, 42px);
+}
+
+main > section > h1 {
+    padding: 22px 28px;
+    font-size: 30px;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 12px;
+    }
+
+    .painel-hero, .config-hero {
+        padding: 22px;
+    }
+}
+
+/* Refinamento das tabelas */
+
+.rolagem th {
+    padding: 14px 12px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.rolagem td {
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+.rolagem tbody tr:hover {
+    background: #f7faf5;
+}
+
+.rolagem .miniatura {
+    width: 68px;
+    height: 68px;
+    border-radius: 10px;
+}
+
+.rolagem td button {
+    font-size: 12px;
+    padding: 7px 10px;
+    margin: 3px;
+    border-radius: 7px;
+}
+
+.rolagem td:last-child a {
+    display: inline-block;
+    font-size: 13px;
+    margin: 4px;
+}
+
+.rolagem .produto {
+    gap: 12px;
+    line-height: 1.5;
+}
+
+#resultados td:nth-child(2) {
+    font-weight: 750;
+    color: #082f24;
+}
+
+#resultados td:nth-child(3) {
+    font-weight: 750;
+    color: #087844;
+}
+
+/* Dashboard Garimpo Certo */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dashboard-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border-top: 4px solid #b8df59;
+}
+
+.dashboard-card span {
+    color: #496055;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dashboard-card strong {
+    color: #087844;
+    font-size: 36px;
+    letter-spacing: -.05em;
+}
+
+.dashboard-metricas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dashboard-metricas .dashboard-card {
+    background: #f7f8f4;
+    border-radius: 12px;
+}
+
+@media(max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 480px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Radar estrategico */
+.dashboard-alertas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 24px;
+}
+
+.dashboard-alertas small {
+    color: #718078;
+    font-size: 12px;
+}
+
+.alerta-comissao {
+    border-top-color: #f04a16;
+}
+
+.alerta-comissao strong {
+    color: #c2410c;
+}
+
+.dashboard-lista {
+    margin-bottom: 20px;
+}
+
+.dashboard-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.dashboard-item:last-child {
+    border-bottom: 0;
+}
+
+.dashboard-item small {
+    display: block;
+    margin-top: 4px;
+    color: #496055;
+}
+
+@media(max-width: 700px) {
+    .dashboard-alertas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Atalhos do dashboard */
+.dashboard-atalho {
+    text-align: left;
+    width: 100%;
+    align-items: flex-start;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.dashboard-atalho:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(6,59,45,.12);
+}
+
+/* Padronizacao dos componentes */
+
+main .painel h2 {
+    color: #082f24;
+    margin-bottom: 20px;
+}
+
+main form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #496055;
+}
+
+main input:not([type="checkbox"]):not([type="radio"]),
+main select {
+    border: 1px solid #dbe4dc;
+    border-radius: 9px;
+    background: #fff;
+    min-height: 42px;
+}
+
+main input:focus,
+main select:focus {
+    border-color: #087844;
+}
+
+main button.acao {
+    background: #087844;
+    color: #fff;
+    border-color: #087844;
+}
+
+main button.acao:hover {
+    background: #063b2d;
+}
+
+main button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+main details {
+    padding: 14px;
+    background: #f7f8f4;
+    border-radius: 10px;
+}
+
+main summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#motor-totais {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+}
+
+#motor-totais dt {
+    color: #496055;
+}
+
+#motor-totais dd {
+    margin: 0;
+    font-weight: 750;
+    color: #087844;
+}
+
+dialog {
+    border: 1px solid #e1e9e1;
+    border-radius: 18px;
+    padding: 24px;
+    color: #082f24;
+    box-shadow: 0 24px 70px rgba(4,48,35,.18);
+}
+
+dialog::backdrop {
+    background: rgba(8,47,36,.55);
+}
+
+.resumo-acessos {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:14px;
+    margin:24px 0;
+}
+.resumo-acessos > div {
+    background:#f7f8f4;
+    border:1px solid #e1e9e1;
+    border-radius:14px;
+    padding:20px;
+}
+.resumo-acessos small {
+    display:block;
+    color:#718078;
+}
+.resumo-acessos strong {
+    display:block;
+    color:#063b2d;
+    font-size:30px;
+    margin-top:8px;
+}
+.solicitacao-card {
+    border:1px solid #e1e9e1;
+    border-radius:14px;
+    padding:20px;
+    margin:14px 0;
+}
+.solicitacao-card h3 {
+    margin:0 0 8px;
+}
+.solicitacao-acoes {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:16px;
+}
+.solicitacao-acoes button {
+    padding:10px 16px;
+}
+.solicitacao-situacao {
+    display:inline-block;
+    background:#eef4e4;
+    color:#063b2d;
+    border-radius:8px;
+    padding:6px 12px;
+    font-size:13px;
+}
+@media(max-width:800px) {
+    .resumo-acessos {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+/* Cards de produtos semelhantes */
+.lista-semelhantes {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:14px;
+  margin-top:18px;
+}
+.card-semelhante {
+  background:#fff;
+  border:1px solid var(--borda);
+  border-radius:13px;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:0;
+}
+.card-semelhante-topo {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+}
+.card-semelhante .miniatura {
+  width:82px;
+  height:82px;
+}
+.card-semelhante-info {
+  min-width:0;
+  flex:1;
+}
+.card-semelhante-nome {
+  display:block;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.card-semelhante-preco {
+  color:var(--verde);
+  font-size:19px;
+  font-weight:750;
+  margin-top:7px;
+}
+.card-semelhante-indicadores {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  padding:10px 0;
+  border-top:1px solid var(--borda);
+  border-bottom:1px solid var(--borda);
+}
+.card-semelhante-indicadores small {
+  display:block;
+  color:#69746b;
+  font-size:11px;
+}
+.card-semelhante-indicadores strong {
+  display:block;
+  margin-top:3px;
+  font-size:14px;
+}
+.card-semelhante-campeao {
+  display:inline-block;
+  color:#174c31;
+  background:#eef5ed;
+  border-radius:7px;
+  padding:5px 9px;
+  font-size:12px;
+  font-weight:700;
+  margin-top:8px;
+}
+.card-semelhante-acoes {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.card-semelhante-acoes button {
+  margin:0;
+  font-size:13px;
+  padding:9px 11px;
+}
+.card-semelhante-acoes .publicar-video {
+  background:var(--verde);
+  color:white;
+}
+.card-semelhante-acoes .acao-descartar {
+  color:#9b3939;
+  border-color:#ead3d3;
+}
+@media(max-width:650px) {
+  .lista-semelhantes {
+    grid-template-columns:1fr;
+  }
+}
+
+
+#resultados .produto {
+  flex-wrap:wrap;
+}
+.indicadores-inteligentes {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:8px;
+  flex-basis:100%;
+}
+.selo-inteligente {
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:6px;
+  font-size:11px;
+  font-weight:700;
+}
+.selo-inteligente.campeao {
+  background:#fff0d9;
+  color:#925400;
+}
+.selo-inteligente.retorno {
+  background:#e4f3e9;
+  color:#087844;
+}
+.selo-inteligente.garimpo {
+  background:#e6f2c8;
+  color:#385c13;
+}
+.retorno-estimado {
+  flex-basis:100%;
+  color:#087844;
+  font-size:12px;
+  font-weight:600;
+}
+
+.painel-graficos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+.painel-graficos .filtro-periodo {
+    grid-column: 1 / -1;
+}
+@media (max-width: 768px) {
+    .painel-graficos {
+        grid-template-columns: 1fr;
+    }
+}
+.filtro-periodo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.grafico-acompanhamento {
+    background: #fff;
+    border: 1px solid #e1e9e1;
+    border-radius: 16px;
+    padding: 20px;
+    min-width: 0;
+}
+.grafico-acompanhamento h3 {
+    color: #082f24;
+    margin: 0 0 20px;
+}
+.grafico-acompanhamento svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+</style>
+<header><strong class="marca"><img src="/garimpo-logo.jpg" alt="Garimpo Certo" width="1920" height="640"></strong><nav aria-label="Abas"><button data-aba="dashboard" aria-pressed="true">Visão geral</button><button data-aba="busca" aria-pressed="false">Buscar produtos</button><button data-aba="oportunidades">Oportunidades</button><button data-aba="publicados">Publicados</button><button data-aba="descartados">Descartados</button><button data-aba="manual" id="menu-manual-admin" hidden>Cadastro manual</button><button data-aba="configuracoes" hidden>Análises</button><button data-aba="administracao" hidden>Administração</button><button data-aba="perfil" hidden>Meu perfil</button></nav><label>Responsável <select id="motor-responsavel"><option value="">Selecione</option></select></label><span id="perfil-acesso"></span><button id="sair-acesso" type="button">Sair</button></header>
+<main>
+
+<section id="dashboard">
+<div class="painel-hero">
+    <span class="config-eyebrow">VISAO GERAL</span>
+    <h1>Seu próximo garimpo começa aqui.</h1>
+    <p>Escolha melhor. Divulgue certo.</p>
+</div>
+
+<div class="dashboard-grid">
+    <button type="button" class="painel dashboard-card dashboard-atalho" onclick="document.querySelector('[data-aba=oportunidades]').click()">
+        <span>Oportunidades confirmadas</span>
+        <strong id="dash-ranking">—</strong>
+    </button>
+    <button type="button" class="painel dashboard-card dashboard-atalho" onclick="document.querySelector('[data-aba=oportunidades]').click()">
+        <span>Aguardando conferência</span>
+        <strong id="dash-fila">—</strong>
+    </button>
+    <button type="button" class="painel dashboard-card dashboard-atalho" onclick="document.querySelector('[data-aba=publicados]').click()">
+        <span>Publicações registradas</span>
+        <strong id="dash-publicacoes">—</strong>
+    </button>
+    <button type="button" class="painel dashboard-card dashboard-atalho" onclick="document.querySelector('[data-aba=descartados]').click()">
+        <span>Descartados nas últimas 24h</span>
+        <strong id="dash-descartados">—</strong>
+    </button>
+</div>
+
+<div class="garimpo-busca-layout">
+    <div class="painel">
+        <h2>Desempenho das publicações</h2>
+        <div class="dashboard-grid dashboard-metricas">
+            <div class="dashboard-card">
+                <span>Pedidos diretos</span>
+                <strong id="dash-diretos">—</strong>
+            </div>
+            <div class="dashboard-card">
+                <span>Pedidos cruzados</span>
+                <strong id="dash-cruzados">—</strong>
+            </div>
+            <div class="dashboard-card">
+                <span>Unidades diretas</span>
+                <strong id="dash-unidades-diretas">—</strong>
+            </div>
+            <div class="dashboard-card">
+                <span>Unidades cruzadas</span>
+                <strong id="dash-unidades-cruzadas">—</strong>
+            </div>
+        </div>
+        <p id="dashboard-status" role="status">Aguardando dados...</p>
+    </div>
+
+    <aside class="garimpo-tip">
+        <span class="garimpo-tip-icon">✦</span>
+        <span class="garimpo-eyebrow">DICA DO GARIMPO</span>
+        <h3>Transforme dados em oportunidades.</h3>
+        <p>Priorize produtos confirmados e acompanhe os resultados das suas publicações.</p>
+        <small>Escolha melhor. Divulgue certo.</small>
+    </aside>
+</div>
+
+<h2 class="motor-subtitulo">Radar de oportunidades</h2>
+
+<div class="dashboard-grid dashboard-alertas">
+    <div class="painel dashboard-card">
+        <span>Quedas de preço de 10% ou mais</span>
+        <strong id="dash-queda-preco">—</strong>
+        <small>Oportunidade de divulgação</small>
+    </div>
+    <div class="painel dashboard-card alerta-comissao">
+        <span>Comissões reduzidas</span>
+        <strong id="dash-queda-comissao">—</strong>
+        <small>Reavalie o potencial de retorno</small>
+    </div>
+    <div class="painel dashboard-card">
+        <span>Novidades no ranking</span>
+        <strong id="dash-novos">—</strong>
+        <small>Oportunidades para explorar</small>
+    </div>
+</div>
+
+<div class="painel dashboard-lista">
+    <h2>Produtos que merecem atenção</h2>
+    <div id="dash-lista-alertas">Aguardando dados...</div>
+</div>
+
+<div class="painel dashboard-lista">
+    <h2>Oportunidades prioritárias</h2>
+    <div id="dash-lista-ranking">Aguardando dados...</div>
+</div>
+</section>
+
+<section id="acompanhamento" hidden>
+<div class="painel-hero">
+    <span class="config-eyebrow">GARIMPO CERTO</span>
+    <h1>Acompanhamento de preço e comissão</h1>
+    <p>Analise as variações dos seus produtos.</p>
+</div>
+<button type="button" onclick="document.querySelector('[data-aba=oportunidades]').click()">Voltar a Oportunidades</button>
+<p id="acompanhamento-status" role="status"></p>
+<div id="acompanhamento-produto" hidden>
+<div class="painel">
+<div id="acompanhamento-identificacao" class="produto"></div>
+<p id="acompanhamento-preco"></p>
+<p id="acompanhamento-comissao"></p>
+<div id="acompanhamento-controles"></div>
+<div class="painel-graficos">
+  <div class="filtro-periodo">
+    <label for="acompanhamento-periodo">Período de análise</label>
+    <select id="acompanhamento-periodo">
+      <option value="7">Últimos 7 dias</option>
+      <option value="15">Últimos 15 dias</option>
+      <option value="30" selected>Últimos 30 dias</option>
+      <option value="90">Últimos 90 dias</option>
+      <option value="0">Todo o histórico</option>
+    </select>
+  </div>
+
+  <section class="grafico-acompanhamento">
+    <h3>Evolução do preço</h3>
+    <div id="grafico-preco"></div>
+  </section>
+
+  <section class="grafico-acompanhamento">
+    <h3>Evolução da comissão</h3>
+    <div id="grafico-comissao"></div>
+  </section>
+
+  <section class="grafico-acompanhamento">
+    <h3>Evolução das vendas do anúncio</h3>
+    <div id="grafico-vendas"></div>
+  </section>
+
+  <section class="grafico-acompanhamento">
+    <h3>Evolução da avaliação</h3>
+    <div id="grafico-avaliacao"></div>
+  </section>
+</div>
+
+<section class="grafico-acompanhamento">
+  <h3>Desempenho desde a publicação</h3>
+  <div id="comparacao-publicacao"></div>
+</section>
+
+<details><summary>Histórico de preço</summary><ul id="acompanhamento-precos"></ul></details>
+<details><summary>Histórico de comissão</summary><ul id="acompanhamento-comissoes"></ul></details>
+</div>
+<div class="painel motor-subtitulo">
+<h2>Registrar vídeo publicado</h2>
+<form id="acompanhamento-publicacao">
+<label>Link divulgado <input name="link" type="url" required></label>
+<label>Preço divulgado (R$) <input name="preco" type="number" min=".01" step=".01" required></label>
+<button class="acao">Registrar vídeo</button>
+</form>
+<p id="acompanhamento-publicacao-status" role="status"></p>
+</div>
+</div>
+</section>
+<section id="precos" hidden>
+<div class="painel-hero">
+    <span class="config-eyebrow">GARIMPO CERTO</span>
+    <h1>Acompanhar preço</h1>
+    <p>Consulte a evolução dos preços registrados.</p>
+</div>
+<button type="button" onclick="aba(abaAnteriorAoHistorico)">Voltar</button>
+<div class="grade">
+<aside class="painel lista"><h2>Produtos monitorados</h2><div id="lista"></div><details><summary>Produtos removidos</summary><div id="removidos"></div></details><p id="mensagem" role="status"></p><button id="atualizar">Atualizar histórico</button></aside>
+<article class="painel" id="detalhes" hidden><img id="foto" class="miniatura foto-detalhe" alt="" hidden><h2 id="nome"></h2><div class="muted">Último preço registrado</div><p id="ultimo" class="preco"></p><p id="horario"></p><p id="variacao" role="status"></p><a id="link" target="_blank" rel="noopener noreferrer">Ver na Shopee ↗</a> <button id="remover" hidden>Remover do monitoramento</button>
+<button id="reativar-monitoramento" hidden>Voltar a monitorar</button><hr><h3>Histórico de preço</h3><p id="escopo" class="muted"></p><div id="grafico"></div><details><summary>Ver registros da coleta</summary><ul id="registros"></ul></details></article>
+</div>
+</section>
+<section id="busca" hidden>
+<div class="painel-hero">
+<h1>Encontre o que vale divulgar</h1>
+<p>Compare preço, comissão, vendas e avaliações dos produtos da Shopee.</p>
+</div>
+
+<div class="garimpo-busca-layout">
+<div class="garimpo-busca-card">
+<span class="garimpo-eyebrow">PERSONALIZE SUA ANÁLISE</span>
+<h2>O que você quer encontrar?</h2>
+<p id="status-busca" role="status">Deixe o campo vazio para sortear até 30 candidatos pelo indicador de vendas da API.</p>
+<form id="buscar">
+<input name="q" type="search" aria-label="Nome do produto" placeholder="Ex.: protetor de porta" maxlength="120">
+<button id="buscar-local" type="submit">Buscar no histórico</button>
+<button id="coletar" class="acao" type="submit">Coletar na API</button>
+</form>
+<div class="filtros">
+<label>Categoria<select name="categoria" form="buscar"><option value="">Todas</option></select></label>
+<label>Preço até (R$)<input name="max" form="buscar" type="number" min="0" step=".01"></label>
+<label>Comissão mínima (%)<input name="comissao" form="buscar" type="number" min="0" max="100" step="any" list="faixas-comissao" placeholder="Qualquer comissão" aria-describedby="ajuda-comissao"><small id="ajuda-comissao">Escolha 10%, 20%, 50% ou digite outro percentual.</small></label>
+<datalist id="faixas-comissao"><option value="10"></option><option value="20"></option><option value="50"></option></datalist>
+<label>Vendas mínimas na API<input name="vendas" form="buscar" type="number" min="0"></label>
+<label>Avaliação mínima<input name="nota" form="buscar" type="number" min="0" max="5" step=".1"></label>
+<label>Ordenar por<select name="ordem" form="buscar"><option value="">Relevância</option><option value="preco">Menor preço</option><option value="vendas">Mais vendas na API</option><option value="nota">Melhor avaliação</option><option value="comissao">Maior comissão</option></select></label>
+<label>Top 20 pelo indicador da API<input type="checkbox" name="top" form="buscar"></label>
+</div>
+
+</div>
+<aside class="garimpo-tip">
+<span class="garimpo-tip-icon">✦</span>
+<span class="garimpo-eyebrow">DICA DO GARIMPO</span>
+<h3>Combine sinais, não apenas um número.</h3>
+<p>Compare comissão, preço, vendas e avaliações antes de escolher o próximo produto para divulgar.</p>
+<small>Escolha melhor. Divulgue certo.</small>
+</aside>
+</div>
+<p class="muted">A contagem da API pode divergir de “Vendidos” no anúncio. Confira na Shopee antes de escolher.</p>
+<div class="painel rolagem"><table><thead><tr><th>Produto</th><th>Preço</th><th>Comissão</th><th>Vendas na API</th><th>Avaliação</th><th>Ações</th></tr></thead><tbody id="resultados"></tbody></table></div><p><button id="mais" hidden>Carregar mais resultados</button></p>
+</section>
+<section id="manual" hidden>
+<div class="painel-hero">
+    <span class="config-eyebrow">GARIMPO CERTO</span>
+    <h1>Monitoramento manual</h1>
+    <p>Acompanhe os produtos cadastrados por você.</p>
+</div>
+<div class="painel">
+<h2>Registrar preço</h2>
+<form id="cadastro">
+<label>Nome do produto <input name="nome" required maxlength="200"></label>
+<label>Link completo da Shopee <input name="link" type="url" required></label>
+<label>Preço em reais <input name="preco" type="number" min=".01" max="10000000" step=".01" required></label>
+<button class="acao">Salvar preço</button>
+</form>
+<p id="retorno" role="status"></p>
+<h2>Produtos cadastrados</h2><div id="manuais" class="lista"></div>
+</div>
+</section>
+<section id="oportunidades" hidden>
+<div class="painel-hero">
+    <span class="config-eyebrow">GARIMPO CERTO</span>
+    <h1>Oportunidades</h1>
+    <p>Descubra produtos com potencial de divulgação.</p>
+</div>
+<button id="atualizar-oportunidades" type="button" class="acao">Buscar novas oportunidades</button>
+<p id="status-atualizar-oportunidades" role="status"></p>
+<button id="atualizar-monitoramento" type="button" class="acao" hidden>Atualizar preços e comissões</button>
+<p id="status-atualizar-monitoramento" role="status"></p>
+
+<p id="motor-status" role="status"></p>
+<div class="painel rolagem">
+<h2>Ranking de oportunidades</h2><table><thead><tr><th>Produto</th><th>Preço</th><th>Comissão</th><th>Vendas do anúncio (API)</th><th>Avaliação</th><th>Score</th><th>Ações</th></tr></thead><tbody id="motor-ranking"></tbody></table><h2 class="motor-subtitulo">Fila de conferência</h2><table><thead><tr><th>Produto</th><th>Preço</th><th>Comissão</th><th>Vendas do anúncio (API)</th><th>Avaliação</th><th>Score</th><th>Ações</th></tr></thead><tbody id="motor-fila"></tbody></table>
+</div>
+<div id="oportunidades-paginacao" aria-label="Páginas de oportunidades" hidden>
+  <button id="oportunidades-anterior" type="button">Anterior</button>
+  <span id="oportunidades-pagina" role="status"></span>
+  <button id="oportunidades-proxima" type="button">Próxima</button>
+</div>
+</section>
+<section id="publicados" hidden>
+<div class="painel-hero">
+    <span class="config-eyebrow">GARIMPO CERTO</span>
+    <h1>Publicados</h1>
+    <p>Acompanhe seus vídeos e resultados.</p>
+</div>
+<p id="publicados-status" role="status"></p>
+<div class="painel rolagem">
+<table><thead><tr><th>Produto</th><th>Publicado em</th><th>Preço divulgado</th><th>Último preço registrado</th><th>Vendas do anúncio (API)</th><th>Ações</th></tr></thead><tbody id="motor-publicacoes"></tbody></table>
+</div>
+<div class="painel">
+<h2>Registrar publicação</h2>
+<form id="publicacao">
+<label>Loja <input name="loja" required pattern="[0-9]+"></label>
+<label>Anúncio <input name="anuncio" required pattern="[0-9]+"></label>
+<label>Link divulgado <input name="link" type="url" required></label>
+<label>Preço divulgado (R$) <input name="preco" type="number" min=".01" step=".01" required></label>
+<p class="muted">A data e a hora são registradas ao salvar (horário de Brasília).</p>
+<button>Registrar</button>
+</form>
+
+</div>
+<div class="painel">
+<h2>Conversões confirmadas</h2>
+<dl id="motor-totais"></dl>
+<form id="motor-importar">
+<label>Relatório convertido para JSON <input name="arquivo" type="file" accept=".json,application/json" required></label>
+<button>Importar conversões</button>
+</form>
+</div>
+</section>
+<section id="descartados" hidden>
+<div class="painel-hero">
+    <span class="config-eyebrow">GARIMPO CERTO</span>
+    <h1>Descartados</h1>
+    <p>Revise suas decisões de descarte.</p>
+</div>
+<p>Disponíveis para restaurar por 24 horas.</p>
+<p id="descartados-status" role="status"></p>
+<div class="painel rolagem"><table><thead><tr><th>Produto</th><th>Descartado em</th><th>Ações</th></tr></thead><tbody id="motor-descartados"></tbody></table></div>
+</section>
+<section id="perfil" hidden>
+<div class="config-hero"><h1>Meu perfil</h1></div>
+<div class="painel">
+<form id="editar-perfil">
+<label>Nome <input name="nome" autocomplete="name" maxlength="120" required></label>
+<label>E-mail <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Senha atual <input name="senha_atual" type="password" autocomplete="current-password" required maxlength="128"></label>
+<label>Nova senha (opcional) <input name="nova_senha" type="password" autocomplete="new-password" minlength="8" maxlength="128"></label>
+<button class="acao">Salvar perfil</button>
+</form>
+<p id="editar-perfil-status" role="status"></p>
+</div>
+</section>
+<section id="administracao" hidden>
+<div class="config-hero"><h1>Administração</h1><p>Gerencie usuários e permissões.</p></div>
+<button type="button" onclick="document.querySelector('[data-aba=perfil]').click()">Meu perfil</button>
+
+<div class="painel" id="admin-solicitacoes" hidden>
+
+    <h2>Solicitações de acesso</h2>
+
+    <p style="color:#718078">
+        Gerencie os períodos experimentais e aprove
+        novos usuários do Garimpo Certo.
+    </p>
+
+    <div class="resumo-acessos">
+        <div>
+            <small>Experimentais ativos</small>
+            <strong id="total-experimentais">—</strong>
+        </div>
+        <div>
+            <small>Aguardando confirmação</small>
+            <strong id="total-pendentes">—</strong>
+        </div>
+        <div>
+            <small>Acessos expirados</small>
+            <strong id="total-expirados">—</strong>
+        </div>
+        <div>
+            <small>Acessos recusados</small>
+            <strong id="total-recusados">—</strong>
+        </div>
+    </div>
+
+    <button type="button" id="atualizar-solicitacoes">
+        Atualizar solicitações
+    </button>
+
+    <p id="solicitacoes-status" role="status"></p>
+
+    <div id="lista-solicitacoes"></div>
+
+</div>
+
+<div class="painel" id="admin-contas" hidden>
+<h2>Contas e convites</h2>
+<form id="admin-adicionar"><label>Nome <input name="nome" maxlength="120" required></label><button>Adicionar responsável</button></form>
+<form id="admin-convite">
+<label>Responsável <select name="id" required></select></label>
+<label>E-mail <input name="email" type="email" required></label>
+<button type="submit" id="admin-gerar-link">Gerar link de convite ou recuperação</button>
+<label>Acesso <select id="admin-papel"><option value="comum">Usuário</option><option value="admin">Administrador</option></select></label>
+<button type="button" id="admin-salvar-papel">Salvar acesso</button>
+<button type="button" id="admin-desativar">Desativar conta</button>
+<button type="button" id="admin-reativar" hidden>Reativar conta</button>
+</form>
+<p id="admin-contas-status" role="status"></p>
+<input id="admin-link" aria-label="Link privado de convite" readonly hidden>
+</div>
+</section>
+<section id="configuracoes" hidden>
+<div class="config-hero"><h1>Análises</h1><p>Ajuste a coleta de produtos e quais anúncios aparecem nas listas.</p></div>
+<div>
+<div>
+<div class="painel">
+<h2>Coleta de produtos</h2>
+<form id="admin-coleta">
+<label>Páginas por busca ou atualização manual <input name="paginas" type="number" min="1" max="10" required></label>
+<button>Salvar configuração</button>
+</form>
+<p id="admin-coleta-status" role="status"></p>
+</div>
+<div class="painel">
+<h2>Anúncios</h2>
+<p>Retire um anúncio das listas de todos os responsáveis. Você pode restaurá-lo aqui.</p>
+<form id="admin-busca-anuncios">
+<input name="q" type="search" maxlength="120" placeholder="Nome, ID da loja ou do anúncio" aria-label="Buscar anúncio">
+<select name="lista" aria-label="Lista"><option value="ativos">Visíveis</option><option value="retirados">Retirados</option></select>
+<button>Buscar</button>
+</form>
+<p id="admin-anuncios-status" role="status"></p>
+<div class="rolagem"><table><thead><tr><th>Anúncio</th><th>Loja e ID</th><th>Ação</th></tr></thead>
+<tbody id="admin-anuncios"></tbody></table></div>
+<button id="admin-anuncios-anterior" type="button" hidden>Anterior</button>
+<button id="admin-anuncios-proxima" type="button" hidden>Próxima</button>
+</div>
+</div>
+
+</div>
+</section>
+<dialog id="motor-dialogo">
+  <form method="dialog"><button>Fechar</button></form>
+  <h2 id="motor-dialogo-titulo"></h2>
+  <form id="motor-print" hidden>
+    <label>Print da seção Shopee Vídeo <input name="imagem" type="file" accept="image/png,image/jpeg" required></label>
+    <label>Poucos vídeos até <input name="videos" type="number" min="0" value="3" required></label>
+    <label>Poucas views até <input name="views" type="number" min="0" value="500" required></label>
+    <button>Analisar print</button>
+  </form>
+  <p id="motor-dialogo-retorno" role="status"></p>
+</dialog>
+</main>
+<script src="/motor.js"></script>
+<script>
+const obter = id => document.getElementById(id);
+const moeda = new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'});
+const data = new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'});
+const hora = new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+const reais = cents => moeda.format(cents / 100);
+const idPiloto = '23299788651';
+const nomePiloto = 'Kit 4 Peças Protetor de Porta';
+const chave = r => (r.nome ? 'manual:' : '') + r.loja + '/' + r.anuncio;
+const url = r => /^\d+$/.test(r.loja) && /^\d+$/.test(r.anuncio) ? 'https://shopee.com.br/product/' + r.loja + '/' + r.anuncio : '';
+let grupos = new Map(), selecionado, aberto;
+let removidos = new Set(), acompanhados = new Set();
+let abaAnteriorAoHistorico = 'busca';
+function rotularCelulas(linha) {
+  const cabecalho = linha.closest('table')?.tHead?.rows[0];
+  if (cabecalho) Array.from(linha.cells).forEach((celula, i) => {
+    if (celula.colSpan === 1 && cabecalho.cells[i]) celula.dataset.label = cabecalho.cells[i].textContent;
+  });
+}
+function aba(id) {
+  const rotas = {configuracoes:'/analises', administracao:'/administracao', perfil:'/meu-perfil'};
+  if (id !== 'acompanhamento' && location.pathname !== (rotas[id] || '/painel')) {
+    history.replaceState(null, '', rotas[id] || '/painel');
+  }
+  obter('acompanhamento').hidden = id !== 'acompanhamento';
+  if (id === 'precos') abaAnteriorAoHistorico = document.querySelector('nav [aria-pressed=true]')?.dataset.aba || abaAnteriorAoHistorico;
+  obter('precos').hidden = id !== 'precos';
+  for (const botao of document.querySelectorAll('[data-aba]')) {
+    const ativo = botao.dataset.aba === id;
+    botao.setAttribute('aria-pressed', ativo);
+    obter(botao.dataset.aba).hidden = !ativo;
+  }
+}
+for (const botao of document.querySelectorAll('[data-aba]')) botao.onclick = () => aba(botao.dataset.aba);
+function compararPrecos(registros) {
+  const [anterior, atual] = registros.slice(-2);
+  if (!atual || !(anterior.preco_min_centavos > 0) || !(atual.preco_min_centavos > 0)) {
+    return null;
+  }
+  const diferenca = atual.preco_min_centavos - anterior.preco_min_centavos;
+  return {
+    percentual: diferenca / anterior.preco_min_centavos * 100,
+    alerta: -diferenca * 100 >= anterior.preco_min_centavos * 10,
+    anterior: anterior.preco_min_centavos,
+  };
+}
+
+function mostrar() {
+  obter('lista').replaceChildren();
+  obter('removidos').replaceChildren();
+  for (const [id, registros] of grupos) {
+    const r = registros.at(-1);
+    const botao = document.createElement('button');
+    botao.textContent = (catalogo.get(url(r))?.nome || r.nome || (r.anuncio === idPiloto ? nomePiloto : 'Anúncio ' + r.anuncio)) + ' · ' + reais(r.preco_min_centavos);
+    if (compararPrecos(registros)?.alerta) botao.textContent += ' · Queda de preço';
+    botao.setAttribute('aria-pressed', id === selecionado);
+    botao.onclick = () => { selecionado = id; mostrar(); };
+    if (removidos.has(id)) obter('removidos').append(botao);
+    else if (acompanhados.has(id)) obter('lista').append(botao);
+  }
+  const registros = grupos.get(selecionado);
+  obter('detalhes').hidden = !registros;
+  if (!registros) return;
+  const r = registros.at(-1);
+  obter('nome').textContent = r.nome || (r.anuncio === idPiloto ? nomePiloto : 'Anúncio ' + r.anuncio);
+  obter('remover').hidden = !acompanhados.has(selecionado) || removidos.has(selecionado);
+  obter('reativar-monitoramento').hidden =
+    !removidos.has(selecionado);
+
+  const oferta = catalogo.get(url(r));
+  if (oferta?.nome) obter('nome').textContent = oferta.nome;
+  obter('foto').hidden = !oferta?.imagem;
+  if (oferta?.imagem) obter('foto').src = oferta.imagem;
+  obter('ultimo').textContent = reais(r.preco_min_centavos) +
+    (r.preco_max_centavos > r.preco_min_centavos ? ' a ' + reais(r.preco_max_centavos) : '');
+  obter('horario').textContent = 'Última coleta em ' + data.format(new Date(r.coletado_em));
+  const variacao = compararPrecos(registros);
+  const percentual = new Intl.NumberFormat('pt-BR', {
+    maximumFractionDigits: 2, signDisplay: 'exceptZero'
+  });
+  obter('variacao').textContent = variacao
+    ? (variacao.alerta ? 'Alerta de queda. ' : '') +
+      'Variação desde o registro anterior (' + reais(variacao.anterior) + '): ' +
+      percentual.format(variacao.percentual) + '%'
+    : 'Aguardando dois registros para comparar o preço.';
+  obter('link').hidden = !url(r);
+  obter('link').href = url(r);
+  obter('escopo').textContent = r.nome ? 'Preços informados manualmente' : 'Menor preço da faixa geral do anúncio por coleta';
+  obter('registros').replaceChildren(...registros.slice().reverse().map(linha => {
+    const li = document.createElement('li');
+    li.textContent = data.format(new Date(linha.coletado_em)) + ' · ' + reais(linha.preco_min_centavos);
+    return li;
+  }));
+  desenhar(registros);
+}
+function desenhar(registros) {
+  const janela = registros.slice(-200);
+  const valores = janela.map(r => r.preco_min_centavos);
+  const tempos = janela.map(r => Date.parse(r.coletado_em));
+  const menor = Math.min(...valores), maior = Math.max(...valores);
+  const amplitude = Math.max(50, Math.ceil((maior - menor) / 4));
+  const base = Math.max(0, menor - amplitude), teto = maior + amplitude;
+  const duracao = tempos.at(-1) - tempos[0];
+  const x = i => duracao ? 100 + 565 * (tempos[i] - tempos[0]) / duracao : 380;
+  const y = v => 25 + 180 * (teto - v) / (teto - base);
+  const pontos = valores.map((v,i) => x(i) + ',' + y(v)).join(' ');
+  const marcas = [...new Set([base, menor, maior, teto])];
+  obter('grafico').innerHTML = `<svg viewBox="0 0 700 245" role="img" aria-label="Histórico das últimas ${janela.length} coletas">
+  ${marcas.map(v => `<line x1="100" x2="665" y1="${y(v)}" y2="${y(v)}" stroke="#dce2db"/><text x="4" y="${y(v)+5}" font-size="14">${reais(v)}</text>`).join('')}
+  <polyline points="${pontos}" fill="none" stroke="#174c31" stroke-width="3"/>
+  ${valores.map((v,i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#174c31"><title>${data.format(new Date(tempos[i]))} · ${reais(v)}</title></circle>`).join('')}
+  <text x="100" y="230" font-size="14">${hora.format(new Date(tempos[0]))}</text>
+  ${duracao ? `<text x="665" y="230" text-anchor="end" font-size="14">${hora.format(new Date(tempos.at(-1)))}</text>` : ''}
+  </svg>`;
+}
+async function carregar() {
+  try {
+    const respostas = await Promise.all(['/api/historico','/api/manual','/api/removidos','/api/monitoramento/individual'].map(caminho => fetch(caminho)));
+    const conteudos = await Promise.all(respostas.map(r => r.json()));
+    const falhas = conteudos.filter((_,i) => !respostas[i].ok).map(c => c.erro);
+    const dados = conteudos.slice(0,2).flatMap((c,i) => respostas[i].ok ? c : []);
+    removidos = new Set(respostas[2].ok ? conteudos[2].map(([modo,loja,anuncio]) =>
+      (modo === 'manual' ? 'manual:' : '') + loja + '/' + anuncio) : []);
+    grupos = new Map();
+    for (const r of dados) {
+      if (!Number.isFinite(Date.parse(r.coletado_em))) continue;
+      const id = chave(r);
+      if (!grupos.has(id)) grupos.set(id, []);
+      grupos.get(id).push(r);
+    }
+    acompanhados = new Set(
+      respostas[3].ok ? conteudos[3]
+        .filter(([loja, anuncio, ativo]) => ativo === 1)
+        .map(([loja, anuncio]) => loja + '/' + anuncio) : []
+    );
+    if (!grupos.has(selecionado) ||
+        (!acompanhados.has(selecionado) && !removidos.has(selecionado))) {
+      selecionado = [...grupos.keys()].find(id =>
+        acompanhados.has(id) && !removidos.has(id));
+    }
+    obter('mensagem').textContent = falhas.join(' ') || (grupos.size ? '' : 'Ainda não há coletas válidas.');
+    obter('manuais').replaceChildren();
+    for (const [id, linhas] of grupos) {
+      const r = linhas.at(-1);
+      if (!r.nome || removidos.has(id)) continue;
+      const botao = document.createElement('button');
+      botao.textContent = r.nome + ' · ' + reais(r.preco_min_centavos);
+      botao.onclick = () => {
+        const campos = obter('cadastro').elements;
+        campos.nome.value = r.nome;
+        campos.link.value = url(r);
+        campos.preco.focus();
+      };
+      obter('manuais').append(botao);
+    }
+    mostrar();
+    renderBusca();
+  } catch (erro) {
+    obter('mensagem').textContent = erro.message;
+  }
+}
+const catalogo = new Map();
+let resultados = [], pagina = 0, termo = '', ocupado = false, temMais = false;
+function limparPaginacaoBusca() {
+  pagina = 0;
+  temMais = false;
+  obter('mais').hidden = true;
+}
+function https(valor) {
+  try { return new URL(valor).protocol === 'https:' ? valor : ''; }
+  catch { return ''; }
+}
+function imagem(p) {
+  const img = document.createElement('img');
+  img.className = 'miniatura';
+  img.alt = '';
+  img.loading = 'lazy';
+  img.src = p.imagem;
+  img.onerror = () => img.remove();
+  return img;
+}
+function linkProduto(p) {
+  const link = document.createElement('a');
+  link.href = https(p.link) || url(p);
+  link.textContent = 'Ver na Shopee ↗';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+const textoPreco = p => p.preco == null ? '—' : reais(p.preco) + (p.maximo > p.preco ? ' a ' + reais(p.maximo) : '');
+const tokens = nome => nome.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').match(/[a-z0-9]+/g) || [];
+function similar(a,b) {
+  // Nunca recomendar o próprio anúncio como semelhante.
+  if (String(a.loja) === String(b.loja) &&
+      String(a.anuncio) === String(b.anuncio)) return false;
+  if (url(a) === url(b)) return false;
+  const x = new Set(tokens(a.nome)), y = new Set(tokens(b.nome));
+  const numeros = conjunto => [...conjunto].filter(t => /^\d+$/.test(t)).sort().join(',');
+  const comuns = [...x].filter(t => y.has(t) && t.length > 2).length;
+  return numeros(x) === numeros(y) && comuns >= 3 && comuns / Math.min(x.size,y.size) >= .55;
+}
+function botaoMonitorar(p, statusId = 'status-busca', aoMonitorar) {
+  const id = p.loja + '/' + p.anuncio;
+  const botao = document.createElement('button');
+  botao.textContent = 'Atualizar preço e comissão';
+
+  botao.onclick = async () => {
+    botao.disabled = true;
+    obter(statusId).textContent = 'Consultando preço e comissão na Shopee…';
+
+    try {
+      const resposta = await fetch('/api/monitorar', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({loja:p.loja, anuncio:p.anuncio})
+      });
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        throw Error(dados.erro || 'Não foi possível atualizar.');
+      }
+
+      selecionado = id;
+      await carregar();
+
+      if (aoMonitorar) {
+        await aoMonitorar();
+      }
+
+      obter(statusId).textContent = 'Consulta concluída com sucesso.';
+    } catch (erro) {
+      obter(statusId).textContent = erro.message;
+    } finally {
+      botao.disabled = false;
+    }
+  };
+
+  return botao;
+}
+
+function classificarProdutos(produtos) {
+  const validos = produtos.filter(p =>
+    Number.isFinite(p.preco) && p.preco > 0
+  );
+
+  const precos = validos.map(p => p.preco)
+    .sort((a,b) => a-b);
+
+  const meio = Math.floor(precos.length / 2);
+
+  const mediana = !precos.length ? null :
+    precos.length % 2 ? precos[meio] :
+    (precos[meio-1] + precos[meio]) / 2;
+
+  const retorno = p => p.preco * p.comissao / 100;
+
+  const campeao = [...produtos]
+    .filter(p => Number.isFinite(p.vendas) && p.vendas > 0)
+    .sort((a,b) => b.vendas - a.vendas)[0];
+
+  const melhorRetorno = [...validos]
+    .filter(p => Number.isFinite(p.comissao) && p.comissao > 0)
+    .sort((a,b) => retorno(b) - retorno(a))[0];
+
+  const garimpos = validos.filter(p =>
+    p.nota >= 4.7 &&
+    p.vendas >= 5 &&
+    p.vendas <= 150 &&
+    mediana !== null &&
+    p.preco <= mediana
+  );
+
+  return {campeao, melhorRetorno, garimpos};
+}
+
+
+function indicadoresInteligentes(p, classificacao) {
+  const bloco = document.createElement('div');
+  bloco.className = 'indicadores-inteligentes';
+
+  const etiquetas = [];
+
+  if (p === classificacao.campeao)
+    etiquetas.push(['Campeão de vendas', 'campeao']);
+
+  if (p === classificacao.melhorRetorno)
+    etiquetas.push(['Melhor retorno', 'retorno']);
+
+  if (classificacao.garimpos.includes(p))
+    etiquetas.push(['Potencial de garimpo', 'garimpo']);
+
+  for (const [texto, tipo] of etiquetas) {
+    const etiqueta = document.createElement('span');
+    etiqueta.className = 'selo-inteligente ' + tipo;
+    etiqueta.textContent = texto;
+    bloco.append(etiqueta);
+  }
+
+  if (Number.isFinite(p.preco) &&
+      Number.isFinite(p.comissao) &&
+      p.preco > 0 && p.comissao > 0) {
+    const retorno = document.createElement('small');
+    retorno.className = 'retorno-estimado';
+    retorno.textContent = reais(
+      Math.round(p.preco * p.comissao / 100)
+    ) + ' de comissão estimada por venda';
+    bloco.append(retorno);
+  }
+
+  return bloco;
+}
+
+function renderBusca() {
+  const f = new FormData(obter('buscar'));
+  const ordem = f.get('top') ? 'vendas' : f.get('ordem');
+  const itens = resultados.filter(p =>
+    (!f.get('categoria') || p.categorias.map(String).includes(f.get('categoria'))) &&
+    (!f.get('max') || (p.preco != null && p.preco <= Math.round(Number(f.get('max')) * 100))) &&
+    ['comissao','vendas','nota'].every(c => !f.get(c) || (p[c] != null && p[c] >= Number(f.get(c)))));
+  if (ordem) itens.sort((a,b) => ordem === 'preco' ?
+    (a.preco ?? Infinity)-(b.preco ?? Infinity) : (b[ordem] ?? -1)-(a[ordem] ?? -1));
+  const tabela = obter('resultados');
+  tabela.replaceChildren();
+  for (const p of (f.get('top') ? itens.slice(0,20) : itens)) {
+    const tr = tabela.insertRow();
+    const celula = tr.insertCell();
+    const produto = document.createElement('div');
+    produto.className = 'produto';
+    celula.append(produto);
+    if (p.imagem) produto.append(imagem(p));
+    const nomeProduto = linkProduto(p);
+    nomeProduto.textContent = p.nome;
+    nomeProduto.classList.add('produto-link');
+    produto.append(nomeProduto);
+    for (const texto of [textoPreco(p),p.comissao == null ? '—' : p.comissao.toLocaleString('pt-BR')+'%',p.vendas ?? '—',p.nota?.toLocaleString('pt-BR') ?? '—'])
+      tr.insertCell().textContent = texto;
+    const acoes = tr.insertCell();
+    rotularCelulas(tr);
+    acoes.append(
+      botaoPublicar(p),
+      botaoDecisao(p, 'descartar', 'status-busca', () => {
+        resultados = resultados.filter(x => url(x) !== url(p));
+        catalogo.delete(url(p));
+        renderBusca();
+      }),
+      botaoMonitorar(p)
+    );
+    {
+const historico = document.createElement("button");
+historico.textContent = "Acompanhar preço e comissão";
+historico.onclick = () => location.assign("/acompanhamento?" + new URLSearchParams({loja:p.loja, anuncio:p.anuncio}));
+acoes.append(historico);
+}
+const semelhantes = resultados.filter(outro => similar(p,outro));
+
+    const botaoIA = document.createElement('button');
+    botaoIA.textContent = '✦ Analisar compatibilidade de anúncios';
+    botaoIA.style.background = '#082f24';
+    botaoIA.style.color = '#ffffff';
+
+    const painelIA = document.createElement('div');
+    painelIA.hidden = true;
+    painelIA.style.marginTop = '16px';
+    painelIA.style.padding = '16px';
+    painelIA.style.background = '#f0f5ef';
+    painelIA.style.borderRadius = '12px';
+
+    botaoIA.onclick = async () => {
+      botaoIA.disabled = true;
+      botaoIA.textContent = 'Analisando produtos...';
+      painelIA.hidden = false;
+      painelIA.textContent = 'Consultando analise inteligente...';
+
+      try {
+        const resposta = await fetch('/api/semelhantes', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({
+            loja: String(p.loja),
+            anuncio: String(p.anuncio)
+          })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok)
+          throw Error(dados.erro || 'Falha na analise.');
+
+        painelIA.replaceChildren();
+
+        const titulo = document.createElement('h3');
+        titulo.textContent = dados.usou_ia
+          ? 'Resultado da analise inteligente'
+          : 'Sugestoes sem validacao por IA';
+
+        painelIA.append(titulo);
+
+        const resumo = document.createElement('p');
+
+        const fotos = dados.sugestoes.filter(
+          item => item.comparou_fotos
+        ).length;
+
+        resumo.textContent =
+          'Produtos analisados: ' + dados.sugestoes.length +
+          ' | Fotos comparadas: ' + fotos;
+
+        if (dados.origem === 'lote')
+          resumo.textContent += ' | Analise recuperada do cache';
+
+        painelIA.append(resumo);
+
+        const nomes = {
+          mesmo_produto: 'Mesmo produto',
+          variacao: 'Variacao do produto',
+          diferente: 'Produto diferente',
+          revisar: 'Necessita revisao',
+          aprovado: 'Confirmado pelo afiliado'
+        };
+
+        const gradeIA = document.createElement('div');
+        gradeIA.className = 'lista-semelhantes';
+        painelIA.append(gradeIA);
+
+        for (const item of dados.sugestoes) {
+          const card = document.createElement('div');
+
+          card.style.cssText =
+            'background:white;padding:16px;margin:10px 0;' +
+            'border:1px solid #e1e9e1;border-radius:12px;';
+
+          const nome = linkProduto(item);
+          nome.textContent = item.nome || 'Produto';
+
+          const classificacao = document.createElement('p');
+          classificacao.style.fontWeight = 'bold';
+
+          classificacao.textContent =
+            nomes[item.classificacao] || 'Necessita revisao';
+
+          classificacao.style.color =
+            item.classificacao === 'diferente'
+              ? '#b42318'
+              : ['mesmo_produto','aprovado'].includes(item.classificacao)
+                ? '#087844'
+                : '#946200';
+
+          const motivo = document.createElement('p');
+          motivo.textContent = item.motivo;
+
+          const evidencia = document.createElement('small');
+
+          evidencia.textContent = item.comparou_fotos
+            ? 'Comparacao visual realizada'
+            : 'Sem comparacao visual confirmada';
+
+          card.className = 'card-semelhante';
+          card.removeAttribute('style');
+
+          const topo = document.createElement('div');
+          topo.className = 'card-semelhante-topo';
+
+          if (item.imagem) topo.append(imagem(item));
+
+          const info = document.createElement('div');
+          info.className = 'card-semelhante-info';
+
+          nome.classList.add('card-semelhante-nome');
+
+          const preco = document.createElement('div');
+          preco.className = 'card-semelhante-preco';
+          preco.textContent = textoPreco(item);
+
+          info.append(nome, preco);
+          topo.append(info);
+          card.append(topo);
+
+          const indicadores = document.createElement('div');
+          indicadores.className = 'card-semelhante-indicadores';
+
+          for (const [rotulo, valor] of [
+            ['Comissão', item.comissao == null ? '—' : item.comissao + '%'],
+            ['Vendas', item.vendas ?? '—'],
+            ['Avaliação', item.nota ?? '—'],
+            ['Comissão estimada',
+              item.preco != null && item.comissao != null
+              ? reais(Math.round(item.preco * item.comissao / 100))
+              : '—']
+          ]) {
+            const bloco = document.createElement('div');
+            const label = document.createElement('small');
+            const numero = document.createElement('strong');
+            label.textContent = rotulo;
+            numero.textContent = valor;
+            bloco.append(label, numero);
+            indicadores.append(bloco);
+          }
+
+          card.append(indicadores, classificacao, motivo, evidencia);
+          const acoesIA = document.createElement('div');
+          acoesIA.className = 'card-semelhante-acoes';
+
+          if (item.classificacao !== 'diferente') {
+            const publicar = botaoPublicar(item);
+            publicar.classList.add('publicar-video');
+            acoesIA.append(publicar);
+          }
+
+          const acompanhar = document.createElement('button');
+          acompanhar.textContent = 'Acompanhar preço e comissão';
+          acompanhar.onclick = () => location.assign(
+            '/acompanhamento?' + new URLSearchParams({
+              loja: item.loja,
+              anuncio: item.anuncio
+            })
+          );
+
+          acoesIA.append(acompanhar);
+          card.append(acoesIA);
+          gradeIA.append(card);
+        }
+
+      } catch (erro) {
+        painelIA.textContent = erro.message;
+      } finally {
+        botaoIA.disabled = false;
+        botaoIA.textContent = '✦ Analisar compatibilidade de anúncios';
+      }
+    };
+
+    acoes.append(botaoIA);
+    const linhaIA = tabela.insertRow();
+    linhaIA.className = 'sel';
+    linhaIA.hidden = true;
+    const celulaIA = linhaIA.insertCell();
+    celulaIA.colSpan = 6;
+    celulaIA.append(painelIA);
+    botaoIA.addEventListener('click', () => {
+      linhaIA.hidden = false;
+    });
+
+
+    const classificacao = classificarProdutos([p, ...semelhantes]);
+    produto.append(indicadoresInteligentes(p, classificacao));
+    if (!semelhantes.length) continue;
+    const botao = document.createElement('button');
+    botao.textContent = aberto === p ? 'Recolher semelhantes' : 'Abrir semelhantes';
+    botao.setAttribute('aria-expanded', aberto === p);
+    botao.onclick = () => { aberto = aberto === p ? null : p; renderBusca(); };
+    acoes.append(botao);
+    if (aberto === p) {
+
+      const linha = tabela.insertRow();
+      linha.className = 'sel';
+      const celula = linha.insertCell();
+      celula.colSpan = 6;
+
+      const tituloSemelhantes = document.createElement('h3');
+      tituloSemelhantes.textContent =
+        'Produtos semelhantes · ' + semelhantes.length;
+      celula.append(tituloSemelhantes);
+
+      const gradeSemelhantes = document.createElement('div');
+      gradeSemelhantes.className = 'lista-semelhantes';
+
+      for (const x of semelhantes) {
+        const card = document.createElement('article');
+        card.className = 'card-semelhante';
+
+        const topo = document.createElement('div');
+        topo.className = 'card-semelhante-topo';
+
+        if (x.imagem) topo.append(imagem(x));
+
+        const info = document.createElement('div');
+        info.className = 'card-semelhante-info';
+
+        const nome = linkProduto(x);
+        nome.textContent = x.nome;
+        nome.classList.add('card-semelhante-nome');
+        info.append(nome);
+
+        const preco = document.createElement('div');
+        preco.className = 'card-semelhante-preco';
+        preco.textContent = textoPreco(x);
+        info.append(preco);
+
+        info.append(indicadoresInteligentes(x, classificacao));
+
+        topo.append(info);
+        card.append(topo);
+
+        const indicadores = document.createElement('div');
+        indicadores.className = 'card-semelhante-indicadores';
+
+        for (const [rotulo, valor] of [
+          ['Comissão', x.comissao == null ? '—' :
+            x.comissao.toLocaleString('pt-BR') + '%'],
+          ['Vendas', x.vendas == null ? '—' :
+            x.vendas.toLocaleString('pt-BR')],
+          ['Avaliação', x.nota == null ? '—' :
+            x.nota.toLocaleString('pt-BR') + ' ★']
+        ]) {
+          const item = document.createElement('div');
+          const label = document.createElement('small');
+          label.textContent = rotulo;
+          const numero = document.createElement('strong');
+          numero.textContent = valor;
+          item.append(label, numero);
+          indicadores.append(item);
+        }
+
+        card.append(indicadores);
+
+        const acoes = document.createElement('div');
+        acoes.className = 'card-semelhante-acoes';
+
+        const publicar = botaoPublicar(x);
+        publicar.classList.add('publicar-video');
+
+        const descartar = botaoDecisao(
+          x, 'descartar', 'status-busca', () => {
+            resultados = resultados.filter(p => url(p) !== url(x));
+            catalogo.delete(url(x));
+            if (aberto === p) aberto = null;
+            renderBusca();
+          }
+        );
+        descartar.classList.add('acao-descartar');
+
+        acoes.append(publicar, descartar);
+        card.append(acoes);
+
+        const monitorar = botaoMonitorar(x);
+        card.append(monitorar);
+
+        gradeSemelhantes.append(card);
+      }
+
+      celula.append(gradeSemelhantes);
+    }
+  }
+  if (!itens.length && pagina) {
+    const celula = tabela.insertRow().insertCell();
+    celula.colSpan = 6;
+    celula.textContent = 'Nenhum produto corresponde aos filtros nos resultados carregados.';
+  }
+}
+async function buscar(mais=false, coletar=false) {
+  if (ocupado) return;
+  const consulta = mais ? termo : new FormData(obter('buscar')).get('q').trim();
+  const proxima = mais ? pagina+1 : 1;
+  if (!consulta && !coletar) {
+    obter('status-busca').textContent = 'Digite um termo para buscar no histórico.';
+    return;
+  }
+  ocupado = true;
+  obter('mais').disabled = obter('coletar').disabled = obter('buscar-local').disabled = true;
+  obter('status-busca').textContent = coletar ? 'Consultando a Shopee…' : 'Consultando o histórico…';
+  try {
+    const resposta = coletar
+      ? await fetch('/api/coletar', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({q:consulta})
+        })
+      : await fetch('/api/busca?' + new URLSearchParams({q:consulta,pagina:proxima}));
+    const dados = await resposta.json();
+    if (!resposta.ok) throw Error(dados.erro);
+    const unicos = new Map(mais ? resultados.map(p => [url(p),p]) : []);
+    for (const p of dados.produtos) {
+      p.imagem = https(p.imagem);
+      unicos.set(url(p),p);
+      catalogo.set(url(p),p);
+    }
+    resultados = [...unicos.values()];
+    pagina = proxima;
+    termo = consulta;
+    temMais = dados.mais;
+    if (!mais) aberto = null;
+    const categorias = obter('buscar').elements.categoria;
+    const anterior = categorias.value;
+    categorias.replaceChildren(new Option('Todas',''));
+    for (const cat of new Set(resultados.flatMap(p => p.categorias))) {
+      categorias.add(new Option('Categoria ' + cat,cat));
+    }
+    if ([...categorias.options].some(o => o.value === anterior)) categorias.value = anterior;
+    const fonte = coletar ? ' coletados na Shopee e salvos' : ' encontrados no histórico';
+    const resumo = coletar && !termo
+      ? (resultados.length ? resultados.length + ' de até 30 candidatos com indicador da API abaixo de 30.' : 'Nenhum candidato com indicador da API abaixo de 30 nas ofertas consultadas.')
+      : resultados.length + ' anúncio(s)' + fonte + ' para “' + termo + '”.';
+    obter('status-busca').textContent = resumo + (dados.aviso ? ' ' + dados.aviso : '');
+    mostrar();
+    renderBusca();
+  } catch (erro) {
+    obter('status-busca').textContent = erro.message;
+  } finally {
+    ocupado = false;
+    obter('mais').hidden = !temMais;
+    obter('mais').disabled = obter('coletar').disabled = obter('buscar-local').disabled = false;
+  }
+}
+obter('buscar').onsubmit = e => { e.preventDefault(); buscar(false, e.submitter?.id === 'coletar'); };
+obter('mais').onclick = () => buscar(true);
+document.querySelector('.filtros').onchange = renderBusca;
+obter('atualizar').onclick = carregar;
+
+obter('reativar-monitoramento').onclick = async () => {
+  const r = grupos.get(selecionado)?.at(-1);
+  if (!r) return;
+
+  const botao = obter('reativar-monitoramento');
+  botao.disabled = true;
+
+  try {
+    const resposta = await fetch(
+      '/api/monitoramento/reativar', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          loja: String(r.loja),
+          anuncio: String(r.anuncio)
+        })
+      }
+    );
+
+    if (!resposta.ok)
+      throw Error((await resposta.json()).erro ||
+        'Nao foi possivel reativar.');
+
+    await carregar();
+
+    obter('mensagem').textContent =
+      'Monitoramento reativado com sucesso.';
+  } catch (erro) {
+    obter('mensagem').textContent = erro.message;
+  } finally {
+    botao.disabled = false;
+  }
+};
+
+obter('remover').onclick = async () => {
+  const r = grupos.get(selecionado)?.at(-1);
+  if (!r || !confirm('Remover este produto do monitoramento? O histórico ficará disponível.')) return;
+  obter('remover').disabled = true;
+  try {
+    const resposta = await fetch('/api/monitoramento/remover', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({modo:r.nome ? 'manual' : 'automatico',loja:String(r.loja),anuncio:String(r.anuncio)})
+    });
+    if (!resposta.ok) throw Error((await resposta.json()).erro);
+    selecionado = undefined;
+    await carregar();
+    obter('mensagem').textContent = 'Produto removido. Consulte os preços em Produtos removidos.';
+  } catch (erro) {
+    obter('mensagem').textContent = erro.message;
+  } finally {
+    obter('remover').disabled = false;
+  }
+};
+obter('cadastro').onsubmit = async e => {
+  e.preventDefault();
+  const formulario = e.currentTarget;
+  const botao = formulario.querySelector('button');
+  const f = new FormData(formulario);
+  botao.disabled = true;
+  try {
+    const resposta = await fetch('/api/manual', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({nome:f.get('nome'),link:f.get('link'),centavos:Math.round(Number(f.get('preco'))*100)})
+    });
+    if (!resposta.ok) throw Error((await resposta.json()).erro);
+    formulario.elements.preco.value = '';
+    obter('retorno').textContent = 'Preço salvo. Consulte o gráfico em Acompanhar preço.';
+    await carregar();
+  } catch (erro) {
+    obter('retorno').textContent = erro.message;
+  } finally {
+    botao.disabled = false;
+  }
+};
+carregar();
+</script>
+</html>
