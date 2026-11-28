@@ -332,7 +332,7 @@ Dependências declaradas:
 ### Instalação das dependências
 
 ```bash
-git clone https://github.com/atumbicamila-glitch/garimpo-certo.git
+git clone https://github.com/Camila-Amaral0709/garimpo-certo.git
 cd garimpo-certo
 python3 -m venv .venv
 source .venv/bin/activate
